@@ -1,0 +1,31 @@
+# Mainline AIDL HAL binaries
+/vendor/bin/hw/android\.hardware\.audio\.service-aidl\.sailfish                 u:object_r:hal_audio_default_exec:s0
+/vendor/bin/hw/android\.hardware\.biometrics\.fingerprint-service\.sailfish     u:object_r:hal_fingerprint_default_exec:s0
+/vendor/bin/hw/android\.hardware\.bluetooth-service\.sailfish                   u:object_r:hal_bluetooth_default_exec:s0
+/vendor/bin/hw/android\.hardware\.camera\.provider-service\.sailfish            u:object_r:hal_camera_default_exec:s0
+/vendor/bin/hw/android\.hardware\.gatekeeper-service\.sailfish                  u:object_r:hal_gatekeeper_default_exec:s0
+/vendor/bin/hw/android\.hardware\.gnss-service\.sailfish                        u:object_r:hal_gnss_default_exec:s0
+/vendor/bin/hw/android\.hardware\.graphics\.allocator-service\.sailfish         u:object_r:hal_graphics_allocator_default_exec:s0
+/vendor/bin/hw/android\.hardware\.graphics\.composer3-service\.sailfish         u:object_r:hal_graphics_composer_default_exec:s0
+/vendor/bin/hw/android\.hardware\.health-service\.sailfish                      u:object_r:hal_health_default_exec:s0
+/vendor/bin/hw/android\.hardware\.light-service\.sailfish                       u:object_r:hal_light_default_exec:s0
+/vendor/bin/hw/android\.hardware\.media\.c2-service\.sailfish                   u:object_r:mediacodec_exec:s0
+/vendor/bin/hw/android\.hardware\.nfc-service\.sailfish                         u:object_r:hal_nfc_default_exec:s0
+/vendor/bin/hw/android\.hardware\.power-service\.sailfish                       u:object_r:hal_power_default_exec:s0
+/vendor/bin/hw/android\.hardware\.sensors-service\.sailfish                     u:object_r:hal_sensors_default_exec:s0
+/vendor/bin/hw/android\.hardware\.usb-service\.sailfish                         u:object_r:hal_usb_default_exec:s0
+/vendor/bin/hw/android\.hardware\.vibrator-service\.sailfish                    u:object_r:hal_vibrator_default_exec:s0
+/vendor/bin/hw/android\.hardware\.wifi\.hostapd-service\.sailfish               u:object_r:hal_wifi_hostapd_default_exec:s0
+/vendor/bin/sailfish_rmtfs                                                      u:object_r:sailfish_rmtfs_exec:s0
+/vendor/bin/sailfish_radio_hal                                                  u:object_r:rild_exec:s0
+
+# Mesa Freedreno & Gralloc 5 Same-Process HALs (SP-HAL)
+/vendor/lib(64)?/egl(/.*)?                                                      u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/hw/mapper\.sailfish\.so                                        u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/hw/gralloc\.default\.so                                        u:object_r:same_process_hal_file:s0
+/vendor/lib64/libadreno_utils\.so                                               u:object_r:same_process_hal_file:s0
+
+# Devices
+/dev/qseecom                                                                    u:object_r:tee_device:s0
+/dev/q6voice                                                                    u:object_r:audio_device:s0
+/dev/pn544                                                                      u:object_r:nfc_device:s0

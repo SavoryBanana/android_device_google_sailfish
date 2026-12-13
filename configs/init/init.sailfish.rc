@@ -1,0 +1,163 @@
+#
+# Mainline Linux 6.18 init.sailfish.rc for Google Pixel (sailfish)
+# Zero legacy Android 10 Qualcomm daemons — 100% mainline AIDL HALs.
+#
+
+on early-init
+    mount debugfs debugfs /sys/kernel/debug
+    chmod 0755 /sys/kernel/debug
+
+on init
+    wait /dev/block/platform/soc/${ro.boot.bootdevice}
+    symlink /dev/block/platform/soc/${ro.boot.bootdevice} /dev/block/bootdevice
+
+    # ZRAM & MGLRU tuning
+    write /proc/sys/vm/page-cluster 0
+    write /sys/kernel/mm/lru_gen/enabled y
+    write /sys/kernel/mm/lru_gen/min_ttl_ms 1000
+
+on fs
+    mount_all /vendor/etc/fstab.sailfish --early
+
+on late-fs
+    # Start graphics HALs & bootanim early
+    start sailfish_allocator_aidl
+    start sailfish_composer3_aidl
+    start surfaceflinger
+    start bootanim
+
+    mount_all /vendor/etc/fstab.sailfish --late
+
+    # UFS read-ahead tuning
+    write /sys/block/sda/queue/iostats 0
+    write /sys/block/sda/queue/read_ahead_kb 2048
+
+on post-fs-data
+    mkdir /data/vendor/camera 0770 camera camera
+    mkdir /data/vendor/radio 0770 radio radio
+    mkdir /data/vendor/nfc 0770 nfc nfc
+    mkdir /data/vendor/gnss 0770 gps gps
+    mkdir /data/vendor/sensors 0770 system system
+    mkdir /data/misc/gatekeeper 0700 system system
+
+on boot
+    # Start mainline modem storage & radio daemons
+    start sailfish_rmtfs
+    start sailfish_radio_hal
+
+# Mainline AIDL HAL services
+service sailfish_allocator_aidl /vendor/bin/hw/android.hardware.graphics.allocator-service.sailfish
+    interface aidl android.hardware.graphics.allocator.IAllocator/default
+    class hal animation
+    user system
+    group graphics drmrpc
+
+service sailfish_composer3_aidl /vendor/bin/hw/android.hardware.graphics.composer3-service.sailfish
+    interface aidl android.hardware.graphics.composer3.IComposer/default
+    class hal animation
+    user system
+    group graphics drmrpc input
+
+service sailfish_power_aidl /vendor/bin/hw/android.hardware.power-service.sailfish
+    interface aidl android.hardware.power.IPower/default
+    class hal
+    user root
+    group system input
+
+service sailfish_health_aidl /vendor/bin/hw/android.hardware.health-service.sailfish
+    interface aidl android.hardware.health.IHealth/default
+    class hal
+    user system
+    group system
+
+service sailfish_audio_aidl /vendor/bin/hw/android.hardware.audio.service-aidl.sailfish
+    interface aidl android.hardware.audio.core.IConfig/default
+    interface aidl android.hardware.audio.core.IModule/default
+    interface aidl android.hardware.audio.core.IModule/a2dp
+    interface aidl android.hardware.audio.effect.IFactory/default
+    interface aidl android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default
+    class hal
+    user audioserver
+    group audio system
+
+service sailfish_bluetooth_aidl /vendor/bin/hw/android.hardware.bluetooth-service.sailfish
+    interface aidl android.hardware.bluetooth.IBluetoothHci/default
+    class hal
+    user bluetooth
+    group bluetooth net_admin net_raw
+
+service sailfish_camera_aidl /vendor/bin/hw/android.hardware.camera.provider-service.sailfish
+    interface aidl android.hardware.camera.provider.ICameraProvider/internal/0
+    class hal
+    user cameraserver
+    group audio camera input drmrpc video
+
+service sailfish_codec2_aidl /vendor/bin/hw/android.hardware.media.c2-service.sailfish
+    interface aidl android.hardware.media.c2.IComponentStore/default
+    class hal
+    user mediacodec
+    group camera drmrpc mediadrm video
+
+service sailfish_fingerprint_aidl /vendor/bin/hw/android.hardware.biometrics.fingerprint-service.sailfish
+    interface aidl android.hardware.biometrics.fingerprint.IFingerprint/default
+    class late_start
+    user system
+    group system input drmrpc
+
+service sailfish_gatekeeper_aidl /vendor/bin/hw/android.hardware.gatekeeper-service.sailfish
+    interface aidl android.hardware.gatekeeper.IGatekeeper/default
+    class hal
+    user system
+    group system drmrpc
+
+service sailfish_gnss_aidl /vendor/bin/hw/android.hardware.gnss-service.sailfish
+    interface aidl android.hardware.gnss.IGnss/default
+    class hal
+    user gps
+    group system gps
+
+service sailfish_hostapd_aidl /vendor/bin/hw/android.hardware.wifi.hostapd-service.sailfish
+    interface aidl android.hardware.wifi.hostapd.IHostapd/default
+    class hal
+    user wifi
+    group wifi net_raw net_admin
+
+service sailfish_light_aidl /vendor/bin/hw/android.hardware.light-service.sailfish
+    interface aidl android.hardware.light.ILights/default
+    class hal
+    user system
+    group system
+
+service sailfish_nfc_aidl /vendor/bin/hw/android.hardware.nfc-service.sailfish
+    interface aidl android.hardware.nfc.INfc/default
+    class hal
+    user nfc
+    group nfc
+
+service sailfish_sensors_aidl /vendor/bin/hw/android.hardware.sensors-service.sailfish
+    interface aidl android.hardware.sensors.ISensors/default
+    class hal
+    user system
+    group system input
+
+service sailfish_usb_aidl /vendor/bin/hw/android.hardware.usb-service.sailfish
+    interface aidl android.hardware.usb.IUsb/default
+    class hal
+    user root
+    group root system
+
+service sailfish_vibrator_aidl /vendor/bin/hw/android.hardware.vibrator-service.sailfish
+    interface aidl android.hardware.vibrator.IVibrator/default
+    class hal
+    user system
+    group system input
+
+service sailfish_rmtfs /vendor/bin/sailfish_rmtfs
+    class main
+    user root
+    group root
+
+service sailfish_radio_hal /vendor/bin/sailfish_radio_hal
+    class main
+    user radio
+    group radio system

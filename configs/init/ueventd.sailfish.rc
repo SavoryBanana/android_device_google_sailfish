@@ -1,0 +1,16 @@
+# Mainline Linux 6.18 ueventd rules for Google Pixel (sailfish)
+/dev/ion                                  0666   root       root
+/dev/qseecom                              0666   system     drmrpc
+/dev/uinput                               0666   system     input
+/dev/sg*                                  0660   system     system
+/dev/dma_heap/system                      0666   system     system
+/dev/dma_heap/system-uncached             0666   system     system
+/dev/dri/*                                0666   root       graphics
+/dev/video*                               0660   system     camera
+/dev/v4l-subdev*                          0660   system     camera
+/dev/media*                               0660   system     camera
+/dev/q6voice                              0660   audioserver audio
+/dev/pn544                                0660   nfc        nfc
+/dev/snd/*                                0660   system     audio
+/sys/class/backlight/994000.dsi.0         brightness 0664 system system
+/sys/class/leds/*                         brightness 0664 system system

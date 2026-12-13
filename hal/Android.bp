@@ -1,0 +1,222 @@
+//
+// Mainline AIDL HALs & Mesa 25.2.8 Freedreno for Google Pixel (sailfish)
+// Run ./sync_from_kernel_tools.sh to populate hal/src/ and hal/mesa/ from
+// kernel/google/sailfish/tools/sailfish/ before building LineageOS.
+//
+
+cc_defaults {
+    name: "sailfish_aidl_hal_defaults",
+    vendor: true,
+    relative_install_path: "hw",
+    cflags: [
+        "-O2",
+        "-Wall",
+        "-Wno-unused-parameter",
+        "-Wno-unused-function",
+        "-Wno-sign-compare",
+    ],
+    shared_libs: [
+        "libdl",
+        "liblog",
+    ],
+}
+
+cc_binary {
+    name: "android.hardware.audio.service-aidl.sailfish",
+    defaults: ["sailfish_aidl_hal_defaults"],
+    srcs: ["src/audio_hal/audio_hal.c"],
+}
+
+cc_binary {
+    name: "android.hardware.biometrics.fingerprint-service.sailfish",
+    defaults: ["sailfish_aidl_hal_defaults"],
+    srcs: ["src/fingerprint_hal/fingerprint_hal.c"],
+}
+
+cc_binary {
+    name: "android.hardware.bluetooth-service.sailfish",
+    defaults: ["sailfish_aidl_hal_defaults"],
+    srcs: ["src/bluetooth_hal/bluetooth_hal.c"],
+}
+
+cc_binary {
+    name: "android.hardware.camera.provider-service.sailfish",
+    defaults: ["sailfish_aidl_hal_defaults"],
+    srcs: ["src/camera_hal/camera_hal.c"],
+    shared_libs: ["libm"],
+}
+
+cc_binary {
+    name: "android.hardware.media.c2-service.sailfish",
+    defaults: ["sailfish_aidl_hal_defaults"],
+    srcs: ["src/codec2_hal/codec2_hal.c"],
+}
+
+cc_binary {
+    name: "android.hardware.graphics.composer3-service.sailfish",
+    defaults: ["sailfish_aidl_hal_defaults"],
+    srcs: ["src/composer_hal/composer_hal.c"],
+}
+
+cc_binary {
+    name: "android.hardware.gatekeeper-service.sailfish",
+    defaults: ["sailfish_aidl_hal_defaults"],
+    srcs: ["src/gatekeeper_hal/gatekeeper_hal.c"],
+}
+
+cc_binary {
+    name: "android.hardware.gnss-service.sailfish",
+    defaults: ["sailfish_aidl_hal_defaults"],
+    srcs: ["src/gnss_hal/gnss_hal.c"],
+}
+
+cc_binary {
+    name: "android.hardware.graphics.allocator-service.sailfish",
+    defaults: ["sailfish_aidl_hal_defaults"],
+    srcs: ["src/gralloc_hal/allocator_hal.c"],
+}
+
+cc_binary {
+    name: "android.hardware.health-service.sailfish",
+    defaults: ["sailfish_aidl_hal_defaults"],
+    srcs: ["src/health_hal/health_hal.c"],
+}
+
+cc_binary {
+    name: "android.hardware.wifi.hostapd-service.sailfish",
+    defaults: ["sailfish_aidl_hal_defaults"],
+    srcs: ["src/hostapd_hal/hostapd_hal.c"],
+}
+
+cc_binary {
+    name: "android.hardware.light-service.sailfish",
+    defaults: ["sailfish_aidl_hal_defaults"],
+    srcs: ["src/lights_hal/lights_hal.c"],
+}
+
+cc_binary {
+    name: "android.hardware.nfc-service.sailfish",
+    defaults: ["sailfish_aidl_hal_defaults"],
+    srcs: ["src/nfc_hal/nfc_hal.c"],
+}
+
+cc_binary {
+    name: "android.hardware.power-service.sailfish",
+    defaults: ["sailfish_aidl_hal_defaults"],
+    srcs: ["src/power_hal/power_hal.c"],
+}
+
+cc_binary {
+    name: "android.hardware.sensors-service.sailfish",
+    defaults: ["sailfish_aidl_hal_defaults"],
+    srcs: ["src/sensors_hal/sensors_hal.c"],
+}
+
+cc_binary {
+    name: "android.hardware.usb-service.sailfish",
+    defaults: ["sailfish_aidl_hal_defaults"],
+    srcs: ["src/usb_hal/usb_hal.c"],
+}
+
+cc_binary {
+    name: "android.hardware.vibrator-service.sailfish",
+    defaults: ["sailfish_aidl_hal_defaults"],
+    srcs: ["src/vibrator_hal/vibrator_hal.c"],
+}
+
+// Modem RMTFS & QMI Radio HAL
+cc_binary {
+    name: "sailfish_rmtfs",
+    vendor: true,
+    srcs: ["src/rmtfs/sailfish_rmtfs.c"],
+    cflags: ["-O2", "-Wall", "-Wno-unused-parameter"],
+}
+
+cc_binary {
+    name: "sailfish_radio_hal",
+    vendor: true,
+    srcs: ["src/radio_hal/sailfish_radio_hal.c"],
+    cflags: ["-O2", "-Wall", "-Wno-unused-parameter"],
+    shared_libs: ["libdl", "liblog"],
+}
+
+// Gralloc 5 IMapper5 + YUV fallback + open-source Adreno 530 utils (64-bit + 32-bit)
+cc_library_shared {
+    name: "mapper.sailfish",
+    vendor: true,
+    compile_multilib: "both",
+    relative_install_path: "hw",
+    srcs: ["src/gralloc_hal/mapper_sailfish.c"],
+    cflags: ["-O2", "-Wall", "-Wno-unused-parameter"],
+    shared_libs: ["liblog"],
+}
+
+cc_library_shared {
+    name: "gralloc.default",
+    vendor: true,
+    compile_multilib: "both",
+    relative_install_path: "hw",
+    srcs: ["src/gralloc_hal/gralloc_default_yuv.c"],
+    cflags: ["-O2", "-Wall", "-Wno-unused-parameter"],
+    shared_libs: ["liblog"],
+}
+
+cc_library_shared {
+    name: "libadreno_utils",
+    vendor: true,
+    srcs: ["src/adreno_utils/libadreno_utils.c"],
+    cflags: ["-O2", "-Wall", "-Wno-unused-parameter"],
+}
+
+// Mesa 25.2.8 Freedreno prebuilts (64-bit + 32-bit, zero proprietary Adreno blobs)
+cc_prebuilt_library_shared {
+    name: "libEGL_adreno",
+    vendor: true,
+    relative_install_path: "egl",
+    compile_multilib: "both",
+    strip: { none: true },
+    check_elf_files: false,
+    arch: {
+        arm64: { srcs: ["mesa/lib64/libEGL_adreno.so"] },
+        arm:   { srcs: ["mesa/lib/libEGL_adreno.so"] },
+    },
+}
+
+cc_prebuilt_library_shared {
+    name: "libGLESv1_CM_adreno",
+    vendor: true,
+    relative_install_path: "egl",
+    compile_multilib: "both",
+    strip: { none: true },
+    check_elf_files: false,
+    arch: {
+        arm64: { srcs: ["mesa/lib64/libGLESv1_CM_adreno.so"] },
+        arm:   { srcs: ["mesa/lib/libGLESv1_CM_adreno.so"] },
+    },
+}
+
+cc_prebuilt_library_shared {
+    name: "libGLESv2_adreno",
+    vendor: true,
+    relative_install_path: "egl",
+    compile_multilib: "both",
+    strip: { none: true },
+    check_elf_files: false,
+    arch: {
+        arm64: { srcs: ["mesa/lib64/libGLESv2_adreno.so"] },
+        arm:   { srcs: ["mesa/lib/libGLESv2_adreno.so"] },
+    },
+}
+
+cc_prebuilt_library_shared {
+    name: "libgallium_dri",
+    vendor: true,
+    relative_install_path: "egl",
+    compile_multilib: "both",
+    strip: { none: true },
+    check_elf_files: false,
+    arch: {
+        arm64: { srcs: ["mesa/lib64/libgallium_dri.so"] },
+        arm:   { srcs: ["mesa/lib/libgallium_dri.so"] },
+    },
+}

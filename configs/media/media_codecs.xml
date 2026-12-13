@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MediaCodecs>
+    <Include href="media_codecs_google_audio.xml" />
+    <Include href="media_codecs_google_telephony.xml" />
+    <Include href="media_codecs_google_video.xml" />
+    <Decoders>
+        <MediaCodec name="c2.qcom.avc.decoder" type="video/avc" rank="16">
+            <Alias name="OMX.qcom.video.decoder.avc" />
+            <Limit name="size" min="64x64" max="4096x2160" />
+            <Limit name="alignment" value="2x2" />
+            <Limit name="block-size" value="16x16" />
+            <Limit name="frame-rate" range="1-60" />
+            <Limit name="bitrate" range="1-100000000" />
+            <Limit name="concurrent-instances" max="2" />
+            <Feature name="adaptive-playback" />
+        </MediaCodec>
+        <MediaCodec name="c2.qcom.hevc.decoder" type="video/hevc" rank="16">
+            <Alias name="OMX.qcom.video.decoder.hevc" />
+            <Limit name="size" min="64x64" max="4096x2160" />
+            <Limit name="alignment" value="2x2" />
+            <Limit name="block-size" value="16x16" />
+            <Limit name="frame-rate" range="1-60" />
+            <Limit name="bitrate" range="1-100000000" />
+            <Limit name="concurrent-instances" max="2" />
+            <Feature name="adaptive-playback" />
+        </MediaCodec>
+        <MediaCodec name="c2.qcom.vp9.decoder" type="video/x-vnd.on2.vp9" rank="16">
+            <Alias name="OMX.qcom.video.decoder.vp9" />
+            <Limit name="size" min="64x64" max="1920x1920" />
+            <Limit name="alignment" value="2x2" />
+            <Limit name="block-size" value="16x16" />
+            <Limit name="frame-rate" range="1-60" />
+            <Limit name="bitrate" range="1-60000000" />
+            <Limit name="concurrent-instances" max="2" />
+            <Feature name="adaptive-playback" />
+        </MediaCodec>
+        <MediaCodec name="c2.qcom.vp8.decoder" type="video/x-vnd.on2.vp8" rank="16">
+            <Alias name="OMX.qcom.video.decoder.vp8" />
+            <Limit name="size" min="64x64" max="1920x1080" />
+            <Limit name="alignment" value="2x2" />
+            <Limit name="block-size" value="16x16" />
+            <Limit name="frame-rate" range="1-60" />
+            <Limit name="bitrate" range="1-40000000" />
+            <Limit name="concurrent-instances" max="2" />
+            <Feature name="adaptive-playback" />
+        </MediaCodec>
+    </Decoders>
+    <Encoders>
+        <MediaCodec name="c2.qcom.avc.encoder" type="video/avc" rank="16">
+            <Alias name="OMX.qcom.video.encoder.avc" />
+            <Limit name="size" min="96x96" max="1920x1920" />
+            <Limit name="alignment" value="2x2" />
+            <Limit name="block-size" value="16x16" />
+            <Limit name="frame-rate" range="1-60" />
+            <Limit name="bitrate" range="1-20000000" />
+            <Limit name="concurrent-instances" max="4" />
+            <Feature name="can-swap-width-height" value="true" />
+        </MediaCodec>
+    </Encoders>
+</MediaCodecs>
