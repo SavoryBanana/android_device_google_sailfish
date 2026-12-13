@@ -16,6 +16,7 @@ cc_defaults {
         "-Wno-sign-compare",
     ],
     shared_libs: [
+        "libbinder_ndk",
         "libdl",
         "liblog",
     ],
@@ -42,7 +43,11 @@ cc_binary {
 cc_binary {
     name: "android.hardware.camera.provider-service.sailfish",
     defaults: ["sailfish_aidl_hal_defaults"],
-    srcs: ["src/camera_hal/camera_hal.c"],
+    srcs: [
+        "src/camera_hal/camera_hal.c",
+        "src/camera_hal/v4l2_cam.c",
+        "src/camera_hal/soft_isp.c",
+    ],
     shared_libs: ["libm"],
 }
 
@@ -158,6 +163,7 @@ cc_library_shared {
     relative_install_path: "hw",
     srcs: ["src/gralloc_hal/gralloc_default_yuv.c"],
     cflags: ["-O2", "-Wall", "-Wno-unused-parameter"],
+    header_libs: ["libhardware_headers"],
     shared_libs: ["liblog"],
 }
 

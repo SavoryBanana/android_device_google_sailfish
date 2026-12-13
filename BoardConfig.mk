@@ -78,7 +78,7 @@ BOARD_HAVE_BLUETOOTH_QCOM := false
 # VINTF (100% Mainline AIDL — zero legacy Android 10 HIDL vendor services)
 DEVICE_MANIFEST_FILE := $(DEVICE_PATH)/configs/vintf/manifest.xml
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := \
-    hardware/google/pixel/vintf/device_framework_compatibility_matrix.xml
+    $(DEVICE_PATH)/configs/vintf/compatibility_matrix.xml
 
 # SELinux
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor

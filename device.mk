@@ -69,6 +69,7 @@ PRODUCT_PACKAGES += \
 # Vendor init scripts, fstab & ueventd
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/init/init.sailfish.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.sailfish.rc \
+    $(LOCAL_PATH)/configs/init/init.sailfish.usb.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.sailfish.usb.rc \
     $(LOCAL_PATH)/configs/init/fstab.sailfish:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.sailfish \
     $(LOCAL_PATH)/configs/init/ueventd.sailfish.rc:$(TARGET_COPY_OUT_VENDOR)/ueventd.rc
 

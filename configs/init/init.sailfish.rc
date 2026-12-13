@@ -3,6 +3,8 @@
 # Zero legacy Android 10 Qualcomm daemons — 100% mainline AIDL HALs.
 #
 
+import /vendor/etc/init/hw/init.sailfish.usb.rc
+
 on early-init
     mount debugfs debugfs /sys/kernel/debug
     chmod 0755 /sys/kernel/debug
