@@ -6,6 +6,9 @@
 
 LOCAL_PATH := device/google/sailfish
 
+# Enable Soong namespace declared in Android.bp
+PRODUCT_SOONG_NAMESPACES += $(LOCAL_PATH)
+
 # Inherit proprietary firmware & TrustZone QSEECom libs (only 4 tiny .so files + firmware!)
 $(call inherit-product, vendor/google/sailfish/sailfish-vendor.mk)
 
