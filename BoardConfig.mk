@@ -48,7 +48,8 @@ BOARD_KERNEL_CMDLINE := \
     androidboot.hardware=sailfish \
     androidboot.bootdevice=624000.ufshc \
     androidboot.selinux=permissive \
-    lpm_levels.sleep_disabled=1
+    lpm_levels.sleep_disabled=1 \
+    kpti=off
 
 # Partitions (exact Pixel 1 sailfish UFS partition sizes)
 BOARD_FLASH_BLOCK_SIZE := 131072
