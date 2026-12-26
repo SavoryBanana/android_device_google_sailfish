@@ -43,6 +43,9 @@ on post-fs-data
     mkdir /data/misc/gatekeeper 0700 system system
 
 on boot
+    # Enable Turnip A5xx Vulkan renderer for HWUI/Skia
+    setprop debug.hwui.renderer skiavk
+
     # Start mainline modem storage & radio daemons
     start sailfish_rmtfs
     start sailfish_radio_hal

@@ -111,7 +111,9 @@ PRODUCT_COPY_FILES += \
 # Vendor properties (Mesa Freedreno, SurfaceFlinger blurs/VSYNC, Codec2 AIDL, BT profiles)
 PRODUCT_VENDOR_PROPERTIES += \
     ro.hardware.egl=adreno \
+    ro.hardware.vulkan=msm8996 \
     ro.hardware.gralloc=default \
+    debug.hwui.renderer=skiavk \
     ro.sf.lcd_density=420 \
     ro.surface_flinger.supports_background_blur=1 \
     persist.sys.sf.disable_blurs=0 \
