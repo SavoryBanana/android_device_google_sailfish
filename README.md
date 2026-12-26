@@ -2,7 +2,7 @@
 
 This directory is a standalone **`device/google/sailfish`** tree built around:
 - **Mainline Linux 6.18** (`kernel/google/sailfish` → `github.com/SavoryBanana/sailfish-linux-6.18`)
-- **Mesa 25.2.8 Freedreno** (64-bit + 32-bit EGL/GLES — zero proprietary Adreno blobs)
+- **Mesa 25.2.8 Freedreno + Turnip A5xx** (64-bit + 32-bit EGL/GLES + Vulkan `skiavk` — zero proprietary Adreno blobs)
 - **18 Open-Source Mainline AIDL HALs** + `sailfish_rmtfs` + `sailfish_radio_hal` (zero legacy Android 10 HIDL services)
 - **Ultra-minimal proprietary vendor tree** (`vendor/google/sailfish`): only hardware firmware + 4 TrustZone QSEECom libs (`150 KB` total)
 
